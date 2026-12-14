@@ -1,54 +1,34 @@
-# Welcome to your CDK TypeScript project
+# cdk-vpc-without-nat-gateway
 
-This is a blank project for CDK development with TypeScript.
+[![CI](https://github.com/atsupi/cdk-vpc-without-nat-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/atsupi/cdk-vpc-without-nat-gateway/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)
+![AWS CDK](https://img.shields.io/badge/AWS-CDK-FF9900?logo=amazonaws&logoColor=white)
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+検証・学習環境のランニングコストを最小化するため、NAT Gateway を配置せず Public Subnet と Internet Gateway のみで構築する AWS CDK（TypeScript）インフラテンプレートです。
 
-## Useful commands
+## Architecture
 
-* `npm run build`   compile typescript to js
-* `npm run watch`   watch for changes and compile
-* `npm run test`    perform the jest unit tests
-* `cdk deploy`      deploy this stack to your default AWS account/region
-* `cdk diff`        compare deployed stack with current state
-* `cdk synth`       emits the synthesized CloudFormation template
-
-## Key Pair for EC2 instance
-
-Create a Key Pair for ssh communication to EC2 instance
-1. Open EC2 console
-2. Click link to 'Key Pair'
-3. Click 'Create Key Pair'
-4. Select RSA as security type
-5. Name the key as you like
-6. Download pem file to your host for further use
-
-## Environment Variables
-
-Set environment variables as like below:
-```
-export CDK_KEYPAIR=\<your key pair name\>
+```mermaid
+flowchart LR
+    IGW[Internet Gateway] <--> PublicSubnet[Public Subnets x 2 AZ]
+    PublicSubnet --- Note[NAT Gateways: 0 / Cost-Optimized]
 ```
 
-## Deploy
+## Tech Stack
 
+- **​IaC / Language:** AWS CDK v2, TypeScript (Strict Mode)
+​- **AWS Resources:** Amazon VPC, Public Subnets, Internet Gateway
+​- **Testing & CI:** Vitest / CDK Assertions, GitHub Actions
+
+## ​Getting Started
+
+```bash
+# 依存パッケージのインストール
+npm install
+
+# CloudFormation テンプレートの合成検証
+npx cdk synth
+
+# 型チェック & スタックテストの実行
+npx tsc --noEmit && npx vitest run
 ```
-cdk deploy
-```
-
-## SSH login to an EC2 instance
-
-SSH login to an EC2 instance as like:
-```
-ssh -i \<your .pem filename\> ec2-user@\<global ip address of your ec2 instance\>
-```
-
-## Clean up
-
-1. Destroy CDK stack
-```
-cdk destroy
-```
-
-2. Remove Key Pair
-
